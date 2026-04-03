@@ -3,6 +3,8 @@
 This project lets you remotely unlock your outdoor gate using ESPHome and Home Assistant.  
 It also allows you to trigger actions (like turning on lights) when the door is opened.
 
+![Rim Lock](https://github.com/mrahmadt/ESPHome-Control-Outdoor-Lock/blob/main/Rim-Lock.png?raw=true)
+
 ## ⚠️ Important Warnings
 
 - **Check your lock type first**
@@ -27,7 +29,11 @@ It also allows you to trigger actions (like turning on lights) when the door is 
 - Electric door lock (12V AC)
 - Wires
 
-I used [![This one](https://ae01.alicdn.com/kf/S3c18abac65eb417583d199f3b6aaf896J.jpg_80x80.jpg)](https://s.click.aliexpress.com/e/_c4BKJt6d)
+I used this ESP board with built in relay module 
+[![ESP board with built in relay module](https://ae01.alicdn.com/kf/S3c18abac65eb417583d199f3b6aaf896J.jpg_350x350.jpg)](https://s.click.aliexpress.com/e/_c3YpDKol)
+
+
+
 
 ---
 
@@ -83,6 +89,48 @@ The relay works like a switch to allow current to flow to the lock.
 │   RELAY   │
 │   NO      │◀─────── back to transformer
 └───────────┘
+```
+
+
+```text
+            220V AC
+               │
+               │
+       ┌────────────────┐
+       │  Transformer   │
+       │  220V → 12V AC │
+       └────────────────┘
+            │      │
+            │      │
+            │      │
+            │      └───────────────┐
+            │                      │
+            │                  ┌─────────┐
+            │                  │  LOCK   │
+            │                  │ (12V AC)│
+            │                  └─────────┘
+            │                      │
+            │                      │
+            │               ┌───────────┐
+            └──────────────▶│   COM     │
+                            │   RELAY   │
+                            │           │
+            ┌──────────────▶│   NO      │
+            │               └───────────┘
+            │
+            └───────────────────────────── back to transformer
+
+
+    ESP8266                Relay Module
+  ┌──────────┐          ┌─────────────┐
+  │          │          │             │
+  │  GPIO0 ───────────▶│ IN          │
+  │          │          │             │
+  │  VCC  ───────────▶ │ VCC (5V)    │
+  │          │          │             │
+  │  GND  ───────────▶ │ GND         │
+  │          │          │             │
+  └──────────┘          └─────────────┘
 ```
 
 ---
